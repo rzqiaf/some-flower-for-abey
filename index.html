@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Flowers For My Abeyyy 💐</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top,#ffd7e8,#ffbdd6,#ff9fc2);
+    font-family:'Cormorant Garamond', serif;
+    position:relative;
+}
+
+/* FLOWERS */
+
+.flower{
+    position:absolute;
+    font-size:30px;
+    animation:float 10s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(120vh) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* SPARKLES */
+
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.3;
+        transform:scale(1);
+    }
+    to{
+        opacity:1;
+        transform:scale(2);
+    }
+}
+
+/* CONTAINER */
+
+.container{
+    perspective:2500px;
+    z-index:10;
+}
+
+.card{
+    width:430px;
+    height:670px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 1.2s ease;
+    cursor:pointer;
+}
+
+.card.flipped{
+    transform:rotateY(180deg);
+}
+
+/* SIDES */
+
+.side{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:35px;
+    overflow:hidden;
+    backface-visibility:hidden;
+
+    background:
+    rgba(255,255,255,0.22);
+
+    border:1px solid rgba(255,255,255,0.4);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.2),
+    inset 0 0 30px rgba(255,255,255,0.15);
+
+    padding:35px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.side::before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(255,255,255,0.45);
+    border-radius:25px;
+    pointer-events:none;
+}
+
+.front{
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,240,246,0.96),
+    rgba(255,219,232,0.9)
+    );
+}
+
+.back{
+    transform:rotateY(180deg);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,223,236,0.96),
+    rgba(255,200,222,0.9)
+    );
+}
+
+/* TITLE */
+
+.title{
+    font-family:'Great Vibes', cursive;
+    font-size:62px;
+    color:#c2487b;
+    text-align:center;
+    margin-bottom:20px;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+    flex-shrink:0;
+}
+
+/* NOTE */
+
+.note{
+    flex:1;
+    overflow-y:auto;
+
+    font-size:24px;
+    line-height:1.8;
+    color:#5e2f44;
+    text-align:center;
+    font-style:italic;
+
+    padding:
+    10px
+    15px
+    80px
+    15px;
+
+    scrollbar-width:none;
+}
+
+.note::-webkit-scrollbar{
+    display:none;
+}
+
+/* QUOTE */
+
+.quote{
+    text-align:center;
+    color:#b14f77;
+    letter-spacing:3px;
+    font-size:14px;
+    margin-top:10px;
+    margin-bottom:50px;
+    flex-shrink:0;
+}
+
+/* CLICK TEXT */
+
+.click{
+    position:absolute;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+
+    color:#9e4d71;
+    letter-spacing:2px;
+    font-size:14px;
+
+    background:rgba(255,255,255,0.35);
+    padding:8px 18px;
+    border-radius:30px;
+
+    backdrop-filter:blur(8px);
+}
+
+/* HEARTS */
+
+.hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.hearts span{
+    position:absolute;
+    color:rgba(255,255,255,0.6);
+    animation:hearts 8s linear infinite;
+}
+
+@keyframes hearts{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* MUSIC BUTTON */
+
+.music{
+    position:absolute;
+    top:22px;
+    right:22px;
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+    border:none;
+
+    background:rgba(255,255,255,0.45);
+
+    backdrop-filter:blur(10px);
+
+    cursor:pointer;
+
+    font-size:18px;
+    color:#c2487b;
+
+    transition:0.3s;
+    z-index:20;
+}
+
+.music:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOWERS -->
+<div class="flower" style="left:10%; animation-delay:0s;">🌸</div>
+<div class="flower" style="left:25%; animation-delay:3s;">🌷</div>
+<div class="flower" style="left:50%; animation-delay:6s;">💐</div>
+<div class="flower" style="left:70%; animation-delay:2s;">🌹</div>
+<div class="flower" style="left:85%; animation-delay:5s;">🌺</div>
+
+<!-- SPARKLES -->
+<div class="sparkle" style="top:20%; left:15%;"></div>
+<div class="sparkle" style="top:60%; left:70%;"></div>
+<div class="sparkle" style="top:40%; left:80%;"></div>
+<div class="sparkle" style="top:75%; left:20%;"></div>
+
+<div class="container">
+
+    <div class="card" id="card">
+
+        <!-- FRONT -->
+        <div class="side front">
+
+            <button class="music" onclick="toggleMusic(event)">
+                ♫
+            </button>
+
+            <div class="title">
+                For You
+            </div>
+
+            <div class="note">
+
+                I think one of the most beautiful human experiences
+                is when someone says,
+                “I think you'd like this,”
+                and they are so right.
+                <br><br>
+
+                To have my perception of life understood and reflected back at me
+                makes me feel connected
+                in a way I can’t quite explain.
+                <br><br>
+
+                It feels like something that can only be experienced,
+                not fully described.
+                <br><br>
+
+                It gives the sense that we are not just two people
+                occupying space in close proximity,
+                but something much more aligned.
+                <br><br>
+
+                As if our ways of seeing the world briefly overlap
+                in an inevitable way,
+                and the more we overlap,
+                the more irresistibly connected I feel.
+
+            </div>
+
+            <div class="quote">
+                ✿ flowers remind me of you ✿
+            </div>
+
+            <div class="click">
+                click to flip ♡
+            </div>
+
+        </div>
+
+        <!-- BACK -->
+        <div class="side back">
+
+            <div class="title">
+                My Heart
+            </div>
+
+            <div class="note">
+
+                I am not a good man
+                and maybe I'll never be,
+                but the sky knows
+                that I try my hardest
+                to be better in every way.
+                <br><br>
+
+                Despite my sins
+                and my lowest ways,
+                I try to be a better man
+                than the one I was yesterday.
+
+            </div>
+
+            <div class="quote">
+                ✿ always trying for you ✿
+            </div>
+
+            <div class="click">
+                click again ♡
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- HEARTS -->
+<div class="hearts">
+    <span style="left:10%; animation-delay:0s;">♡</span>
+    <span style="left:30%; animation-delay:2s;">♥</span>
+    <span style="left:50%; animation-delay:4s;">♡</span>
+    <span style="left:70%; animation-delay:1s;">♥</span>
+    <span style="left:90%; animation-delay:5s;">♡</span>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="songs/Over My Dead Body [PMk8L9FNqnY].mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const card = document.getElementById("card");
+
+card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+});
+
+const music = document.getElementById("bgMusic");
+
+function toggleMusic(event){
+
+    event.stopPropagation();
+
+    if(music.paused){
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+</script>
+
+</body>
+</html>
